@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <p class="eyebrow">A classic showdown</p>
+      <h1>Rock <span>Paper</span> Scissors</h1>
+      <p class="subtitle">Pick your move. See if you can beat the computer.</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Score">
+      <div class="score-card">
+        <span class="score-label">YOU</span>
+        <strong id="player-score">0</strong>
+      </div>
+      <div class="score-divider" aria-hidden="true">:</div>
+      <div class="score-card">
+        <span class="score-label">COMPUTER</span>
+        <strong id="computer-score">0</strong>
+      </div>
+    </section>
+
+    <section class="arena" aria-label="Round result">
+      <div class="fighter">
+        <span class="fighter-label">YOU</span>
+        <div class="hand" id="player-hand" aria-hidden="true">✊</div>
+      </div>
+      <div class="versus" aria-hidden="true">VS</div>
+      <div class="fighter">
+        <span class="fighter-label">COMPUTER</span>
+        <div class="hand" id="computer-hand" aria-hidden="true">✊</div>
+      </div>
+    </section>
+
+    <p class="result" id="result" aria-live="polite" aria-atomic="true">Choose your move to start!</p>
+    <p class="round-count" id="round-count">ROUND 1</p>
+
+    <section class="choices" aria-label="Choose your move">
+      <button class="choice" type="button" data-choice="rock" aria-label="Choose rock">
+        <span class="choice-icon" aria-hidden="true">✊</span>
+        <span>Rock</span>
+      </button>
+      <button class="choice" type="button" data-choice="paper" aria-label="Choose paper">
+        <span class="choice-icon" aria-hidden="true">✋</span>
+        <span>Paper</span>
+      </button>
+      <button class="choice" type="button" data-choice="scissors" aria-label="Choose scissors">
+        <span class="choice-icon" aria-hidden="true">✌️</span>
+        <span>Scissors</span>
+      </button>
+    </section>
+
+    <section class="camera-panel" aria-label="Camera preview">
+      <div class="camera-header">
+        <div>
+          <h2>Play with your camera</h2>
+          <p>Turn on your camera for a live preview while you play.</p>
+        </div>
+        <button class="camera-button" id="camera-button" type="button" aria-pressed="false">
+          Turn camera on
+        </button>
+      </div>
+      <div class="camera-preview" id="camera-preview" hidden>
+        <video id="camera-video" autoplay muted playsinline aria-label="Your live camera preview"></video>
+      </div>
+      <p class="camera-status" id="camera-status" role="status" aria-live="polite">
+        Camera is off. Your camera is only used for this local preview.
+      </p>
+    </section>
+
+    <button class="reset-button" id="reset-button" type="button">Reset score</button>
+  </main>
+</body>
+</html>
